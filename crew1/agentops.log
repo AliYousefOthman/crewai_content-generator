@@ -1,0 +1,22 @@
+2025-11-23 22:11:20,577 - ERROR - Failed to instrument CrewaiInstrumentor for agentops.instrumentation.agentic.crewai: cannot import name 'Agent' from partially initialized module 'crewai.agent' (most likely due to a circular import) (c:\Users\workstation\AppData\Local\Programs\Python\Python310\lib\site-packages\crewai\agent\__init__.py)
+Traceback (most recent call last):
+  File "c:\Users\workstation\AppData\Local\Programs\Python\Python310\lib\site-packages\agentops\instrumentation\__init__.py", line 511, in instrument_one
+    instrumentor.instrument(tracer_provider=tracer.provider)
+  File "c:\Users\workstation\AppData\Local\Programs\Python\Python310\lib\site-packages\opentelemetry\instrumentation\instrumentor.py", line 125, in instrument
+    result = self._instrument(  # pylint: disable=assignment-from-no-return
+  File "c:\Users\workstation\AppData\Local\Programs\Python\Python310\lib\site-packages\agentops\instrumentation\common\instrumentor.py", line 63, in _instrument
+    self._custom_wrap(**kwargs)
+  File "c:\Users\workstation\AppData\Local\Programs\Python\Python310\lib\site-packages\agentops\instrumentation\agentic\crewai\instrumentation.py", line 105, in _custom_wrap
+    wrap_function_wrapper(
+  File "c:\Users\workstation\AppData\Local\Programs\Python\Python310\lib\site-packages\wrapt\patches.py", line 114, in wrap_function_wrapper
+    return wrap_object(module, name, FunctionWrapper, (wrapper,))
+  File "c:\Users\workstation\AppData\Local\Programs\Python\Python310\lib\site-packages\wrapt\patches.py", line 60, in wrap_object
+    (parent, attribute, original) = resolve_path(module, name)
+  File "c:\Users\workstation\AppData\Local\Programs\Python\Python310\lib\site-packages\wrapt\patches.py", line 17, in resolve_path
+    __import__(module)
+  File "c:\Users\workstation\AppData\Local\Programs\Python\Python310\lib\site-packages\agentops\instrumentation\__init__.py", line 387, in _import_monitor
+    module = _original_builtins_import(name, globals_dict, locals_dict, fromlist, level)
+  File "c:\Users\workstation\AppData\Local\Programs\Python\Python310\lib\site-packages\crewai\crew.py", line 34, in <module>
+    from crewai.agent import Agent
+ImportError: cannot import name 'Agent' from partially initialized module 'crewai.agent' (most likely due to a circular import) (c:\Users\workstation\AppData\Local\Programs\Python\Python310\lib\site-packages\crewai\agent\__init__.py)
+2025-11-23 22:11:24,948 - ERROR - [agentops.InternalSpanProcessor] Error uploading logfile: Upload failed: 401
